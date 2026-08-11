@@ -45,7 +45,7 @@ git fetch upstream --tags
 git tag --sort=-creatordate | head -20
 ```
 
-Expected: 태그 목록 출력. 최신 안정 태그(rc·beta·nightly 제외)를 하나 고른다. 이하 `<TAG>`로 표기.
+Expected: 태그 목록 출력. rc·beta·nightly를 뺀 최신 안정 태그를 하나 고른다. 이하 `<TAG>`로 표기.
 
 - [ ] **Step 3: 태그 병합으로 반입**
 
@@ -72,7 +72,7 @@ Expected: Orca 앱 창이 뜬다. 안 뜨면 Orca 저장소 README의 개발 실
 cat package.json | grep -A3 '"scripts"' && pnpm test 2>&1 | head -20
 ```
 
-Expected: 테스트 스크립트 이름과 러너(vitest 여부) 확인. 결과를 Task 2 조사 문서에 기록할 것.
+Expected: 테스트 스크립트 이름과 러너가 vitest인지 확인. 결과를 Task 2 조사 문서에 기록할 것.
 
 - [ ] **Step 6: 커밋 확인**
 
@@ -104,8 +104,8 @@ Expected: 병합 커밋 존재. push는 하지 않는다.
 
 | 계획 표기 | 실제 경로 |
 | --- | --- |
-| `src/` (렌더러 루트) | |
-| `src-main/` (main process 루트) | |
+| `src/` 렌더러 루트 | |
+| `src-main/` main process 루트 | |
 | preload 스크립트 | |
 
 ## IPC 패턴
@@ -113,18 +113,18 @@ Expected: 병합 커밋 존재. push는 하지 않는다.
 - ipcMain 핸들러 등록 위치·방식:
 - preload에서 렌더러로 노출하는 방식(contextBridge 키 이름):
 - 채널 네이밍 컨벤션:
-- 등록 예시 코드(원본에서 1개 발췌):
+- 원본에서 발췌한 등록 예시 코드 1개:
 
 ## 내비게이션·패널 등록
 
 - 사이드바/탭 정의 파일:
-- 패널(화면) 추가 시 수정해야 하는 파일 목록:
+- 패널 화면 추가 시 수정해야 하는 파일 목록:
 - 라우팅 방식:
 
 ## 세션 생성 API
 
 - 새 에이전트 세션을 시작하는 main 쪽 함수·모듈:
-- 시그니처(파라미터·리턴):
+- 시그니처, 파라미터와 리턴:
 - 작업 디렉토리 지정 방법:
 - 초기 프롬프트 전달 방법:
 - 세션 화면으로 포커스 이동 방법:
@@ -142,8 +142,8 @@ Expected: 병합 커밋 존재. push는 하지 않는다.
 
 ## 기존 의존성 재사용 후보
 
-- 마크다운 렌더러: (있음/없음, 패키지명)
-- YAML 파서: (있음/없음, 패키지명)
+- 마크다운 렌더러 유무와 패키지명:
+- YAML 파서 유무와 패키지명:
 - 테스트 러너·설정 파일:
 ```
 
@@ -453,7 +453,7 @@ git add src-main/wiki/ && git commit -m "feat(wiki): 설정 저장소와 경로 
 - Test: `src-main/wiki/registry.test.ts`
 
 **Interfaces:**
-- Consumes: `ConfigStore`(Task 4), `Project`·`ProjectStatus`(Task 3)
+- Consumes: Task 4의 `ConfigStore`, Task 3의 `Project`·`ProjectStatus`
 - Produces:
   - `resolveProjectStatus(projectPath: string, wikiAbsPath: string, linkName: string): ProjectStatus`
   - `class Registry { constructor(store: ConfigStore); list(wikiAbsPath: string): ProjectWithStatus[]; add(path: string): Project; remove(id: string): void }`
@@ -604,7 +604,7 @@ git commit -m "feat(wiki): 프로젝트 레지스트리와 상태 판정 추가"
 - Test: `src-main/wiki/git.test.ts`
 
 **Interfaces:**
-- Consumes: 없음 (시스템 git)
+- Consumes: 없음. 시스템 git만 사용
 - Produces:
   - `hasGit(): Promise<boolean>`
   - `isRepo(dir: string): Promise<boolean>`
@@ -774,7 +774,7 @@ git commit -m "feat(wiki): 시스템 git 래퍼 추가"
 - Test: `src-main/wiki/docs.test.ts`
 
 **Interfaces:**
-- Consumes: `expandTilde`(Task 4), git 서비스(Task 6), 타입(Task 3)
+- Consumes: Task 4의 `expandTilde`, Task 6의 git 서비스, Task 3의 타입
 - Produces:
   - `parseFrontmatter(raw: string): { frontmatter: Record<string, unknown> | null; body: string }`
   - `class DocService { constructor(allowedRoots: () => string[]); readDoc(path: string): DocContent; buildTree(root: string): TreeNode; resolveLink(name: string, wikiRoot: string): string | null }`
@@ -787,7 +787,7 @@ git commit -m "feat(wiki): 시스템 git 래퍼 추가"
 pnpm ls yaml js-yaml 2>/dev/null
 ```
 
-Orca에 이미 있으면 그것을 쓰고, 없으면 `pnpm add yaml`. 조사 문서(Task 2)의 재사용 후보 절과 대조.
+Orca에 이미 있으면 그것을 쓰고, 없으면 `pnpm add yaml`. Task 2 조사 문서의 재사용 후보 절과 대조.
 
 - [ ] **Step 2: 실패하는 테스트 작성**
 
@@ -1004,7 +1004,7 @@ git commit -m "feat(wiki): 문서 읽기·트리·wikilink 해석 추가"
 - Test: `src-main/wiki/search.test.ts`
 
 **Interfaces:**
-- Consumes: `parseFrontmatter`(Task 7), 타입(Task 3)
+- Consumes: Task 7의 `parseFrontmatter`, Task 3의 타입
 - Produces:
   - `collectCorpus(wikiRoot: string, projects: Array<{ name: string; path: string; status: string }>, linkName: string): Array<{ path: string; source: 'wiki' | 'project'; projectName?: string }>`
   - `class SearchService { search(query: string, corpus: CorpusEntry[], opts?: { limit?: number }): SearchHit[] }` mtime 캐시 내장
@@ -1219,7 +1219,7 @@ git commit -m "feat(wiki): 통합 검색 서비스 추가"
 - Test: `src-main/wiki/setup.test.ts`
 
 **Interfaces:**
-- Consumes: `resolveProjectStatus`(Task 5), `parseFrontmatter`(Task 7), 타입(Task 3)
+- Consumes: Task 5의 `resolveProjectStatus`, Task 7의 `parseFrontmatter`, Task 3의 타입
 - Produces:
   - `previewSetup(projectPath: string, wikiAbsPath: string, linkName: string): SetupPlan`
   - `runSetup(projectPath: string, wikiAbsPath: string, linkName: string, enabled: SetupItemKey[]): SetupReport`
@@ -1439,7 +1439,7 @@ export function verifyProject(projectPath: string, wikiAbsPath: string, linkName
 }
 ```
 
-주의: `require` 두 곳은 상단 import로 정리한다(`rmSync`, `mkdirSync`).
+주의: `rmSync`·`mkdirSync`의 `require` 두 곳은 상단 import로 정리한다.
 
 - [ ] **Step 4: 통과 확인·커밋**
 
@@ -1460,7 +1460,7 @@ git commit -m "feat(wiki): 프로젝트 셋업 preview·run·verify 추가"
 - Test: `src-main/wiki/prompt.test.ts`
 
 **Interfaces:**
-- Consumes: `AskAgentRequest`(Task 3), Task 2 조사의 세션 생성 API
+- Consumes: Task 3의 `AskAgentRequest`, Task 2 조사의 세션 생성 API
 - Produces:
   - `buildAgentPrompt(req: AskAgentRequest): string`
   - `interface OrcaSessionAdapter { startSession(opts: { cwd: string; prompt: string; agent: string | null }): Promise<{ sessionId: string }> }`
@@ -1557,7 +1557,7 @@ git commit -m "feat(wiki): 에이전트 프롬프트 조립과 세션 어댑터 
 
 **Interfaces:**
 - Consumes: Task 4~10의 전 서비스
-- Produces: 렌더러가 쓰는 전체 채널. `window.whiteSnakeWiki.<method>` 형태로 preload 노출 (contextBridge 키: `whiteSnakeWiki`).
+- Produces: 렌더러가 쓰는 전체 채널. `window.whiteSnakeWiki.<method>` 형태로 preload 노출. contextBridge 키는 `whiteSnakeWiki`.
   - 채널: `wiki:get-config` `wiki:update-config` `wiki:list-projects` `wiki:add-project` `wiki:remove-project` `wiki:status` `wiki:install` `wiki:sync` `wiki:read-doc` `wiki:resolve-link` `wiki:tree` `wiki:search` `wiki:preview-setup` `wiki:run-setup` `wiki:verify-project` `wiki:ask-agent` `wiki:open-in-editor`
 
 - [ ] **Step 1: 실패하는 테스트 작성**
@@ -1742,7 +1742,7 @@ git commit -m "feat(wiki): IPC 등록과 orca 세션 어댑터 배선"
 - Modify: Orca 내비게이션 정의 파일 (Task 2 조사로 확정)
 
 **Interfaces:**
-- Consumes: preload `window.whiteSnakeWiki`(Task 11)
+- Consumes: Task 11이 노출한 preload `window.whiteSnakeWiki`
 - Produces:
   - `src/wiki/api.ts`: 채널별 타입 안전 래퍼. `wikiApi.status(): Promise<IpcResult<WikiStatus>>` 형태.
   - `WikiPanel`: Wiki 화면 루트 컴포넌트. 내부 뷰 상태 `view: 'browse' | 'search' | 'project' | 'setup'`.
@@ -1850,7 +1850,7 @@ git commit -m "feat(wiki): 렌더러 패널 골격과 내비게이션 등록"
 - Test: `src/wiki/views/doc-viewer.test.tsx`
 
 **Interfaces:**
-- Consumes: `wikiApi`(Task 12)
+- Consumes: Task 12의 `wikiApi`
 - Produces:
   - `TreeSidebar({ onSelect: (path: string) => void })`
   - `DocViewer({ docPath: string; onNavigate: (path: string) => void; onAsk: (docPath: string) => void })`
@@ -2021,7 +2021,7 @@ git commit -m "feat(wiki): 트리 사이드바와 문서 뷰어 추가"
 - Test: `src/wiki/views/search-view.test.tsx`
 
 **Interfaces:**
-- Consumes: `wikiApi`(Task 12), `SearchHit`(Task 3)
+- Consumes: Task 12의 `wikiApi`, Task 3의 `SearchHit`
 - Produces:
   - `SearchView({ onOpenDoc: (path: string) => void })` 다중 선택 + "선택 문서로 질문"
   - `AskDialog({ docPaths: string[]; open: boolean; onClose: () => void })` 질문 입력 → `askAgent` 호출
@@ -2182,7 +2182,7 @@ git commit -m "feat(wiki): 검색 화면과 에이전트 질문 다이얼로그 
 - Test: `src/wiki/views/setup-wizard.test.tsx`
 
 **Interfaces:**
-- Consumes: `wikiApi`(Task 12), `SetupPlan`·`SetupReport`·`VerifyCheck`(Task 3)
+- Consumes: Task 12의 `wikiApi`, Task 3의 `SetupPlan`·`SetupReport`·`VerifyCheck`
 - Produces:
   - `ProjectsView({ onSetup: (projectPath: string) => void })` 목록 + 상태 배지 + 추가/제거
   - `SetupWizard({ projectPath: string; onDone: () => void })` preview 계획표 → 실행 → 리포트 + verify
@@ -2347,7 +2347,7 @@ git commit -m "feat(wiki): 프로젝트 목록·셋업 마법사·온보딩·설
 
 **Files:**
 - Modify: `package.json`(name·productName), electron-builder 설정(appId·아이콘), 앱 메뉴·창 제목 (Task 2 경로 매핑 참조)
-- Create: `resources/white-snake-icon.icns` (기존 white-snake 아이콘 재사용 또는 신규)
+- Create: `resources/white-snake-icon.icns`. 기존 white-snake 아이콘 재사용 또는 신규 제작
 
 **Interfaces:**
 - Produces: 앱 이름 White Snake, identifier `ai.cnai.white-snake`, 자동 업데이트 비활성.
@@ -2401,7 +2401,7 @@ upstream merge 후와 릴리즈 전에 전부 수동 실행한다.
 - [ ] Wiki 패널 진입, 트리 표시
 - [ ] 문서 열람, wikilink 이동, frontmatter 카드
 - [ ] 검색: 한국어 질의로 위키·프로젝트 문서 반환
-- [ ] 위키 미설치 상태에서 온보딩 → clone → 열람 (localPath를 임시 폴더로 바꿔 재현)
+- [ ] 위키 미설치 상태에서 온보딩 → clone → 열람. localPath를 임시 폴더로 바꿔 재현한다
 - [ ] 프로젝트 등록 → 셋업 preview → run → verify 전부 초록
 - [ ] 셋업 2회째: 전부 skip, 기존 파일 무변경
 - [ ] 검색 결과 선택 → 질문 → 에이전트 세션 생성, 답변이 문서 근거 포함
@@ -2436,6 +2436,22 @@ git add docs/ && git commit -m "docs: 스모크 체크리스트와 worklog 추�
 
 ## Self-Review 기록
 
-- 스펙 커버리지: §2 아키텍처(Task 1·2·11·12), §3 데이터 모델(Task 3·4), §4 IPC(Task 11), §5 검색(Task 8·14), §6 셋업·온보딩(Task 9·15), §7 UI·shadcn(Task 12~15), §8 에러 처리(각 서비스 태스크 + Task 11 봉투), §9 테스트(전 태스크 TDD + Task 17 스모크), §10 배포·브랜딩(Task 16·17), §11 성공 기준(Task 17 체크리스트와 1:1 대응), §12 조사(Task 2), §13 범위 밖 준수 확인.
-- 미해결 의존: Orca 내부 API 3종(패널 등록·preload 패턴·세션 생성)은 Task 2가 실증 후 문서화하고 Task 11·12가 소비한다. 실증 실패 시 사용자 보고 후 중단이 계획된 동작이다.
+- 스펙 커버리지 대응표:
+
+| 스펙 | 태스크 |
+| --- | --- |
+| §2 아키텍처 | Task 1·2·11·12 |
+| §3 데이터 모델 | Task 3·4 |
+| §4 IPC | Task 11 |
+| §5 검색 | Task 8·14 |
+| §6 셋업·온보딩 | Task 9·15 |
+| §7 UI·shadcn | Task 12~15 |
+| §8 에러 처리 | 각 서비스 태스크 + Task 11 응답 봉투 |
+| §9 테스트 | 전 태스크 TDD + Task 17 스모크 |
+| §10 배포·브랜딩 | Task 16·17 |
+| §11 성공 기준 | Task 17 체크리스트와 1:1 대응 |
+| §12 조사 | Task 2 |
+| §13 범위 밖 | 준수 확인 |
+
+- 미해결 의존: Orca 내부 API 3종, 곧 패널 등록·preload 패턴·세션 생성은 Task 2가 실증 후 문서화하고 Task 11·12가 소비한다. 실증 실패 시 사용자 보고 후 중단이 계획된 동작이다.
 - 타입 일관성: 채널명·타입명은 Task 3과 Task 11·12 선언이 일치함을 확인.
